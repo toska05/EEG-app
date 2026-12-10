@@ -229,9 +229,13 @@ st.sidebar.markdown("**Curves to Display**")
 show_trad = st.sidebar.checkbox("Traditional Analysis (Arousal Index)", value=True)
 show_xgb = st.sidebar.checkbox("XGBoost Model", value=True)
 show_labram = st.sidebar.checkbox("LaBraM Model", value=True)
-show_labels = st.sidebar.checkbox("Video-derived Label", value=True)
 
-label_name = st.sidebar.selectbox("Label to show", LABEL_CHOICES, index=0)
+st.sidebar.markdown("**Video-derived Label**")
+show_labels = st.sidebar.checkbox("Show label panel", value=True)
+_, label_col = st.sidebar.columns([1, 12])
+with label_col:
+    label_name = st.selectbox("↳ Label to show", LABEL_CHOICES, index=0,
+                              disabled=not show_labels)
 label_pct = 0.85
 
 st.sidebar.markdown("**Smoothing & Trend**")
